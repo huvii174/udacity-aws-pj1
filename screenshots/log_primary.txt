@@ -1,0 +1,72 @@
+   ,     #_
+   ~\_  ####_        Amazon Linux 2023
+  ~~  \_#####\
+  ~~     \###|
+  ~~       \#/ ___   https://aws.amazon.com/linux/amazon-linux-2023
+   ~~       V~' '->
+    ~~~         /
+      ~~._.   _/
+         _/ _/
+       _/m/'
+Last login: Thu Apr 25 09:27:38 2024 from 18.206.107.28
+[ec2-user@ip-10-1-10-11 ~]$ mysql -h udacity-primary-master-db.ch322sqecmcc.us-east-1.rds.amazonaws.com -u admin -p 
+Enter password: 
+Welcome to the MariaDB monitor.  Commands end with ; or \g.
+Your MySQL connection id is 33
+Server version: 8.0.35 Source distribution
+
+Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+MySQL [(none)]> show database
+    -> ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'database' at line 1
+MySQL [(none)]> show databases;
++--------------------+
+| Database           |
++--------------------+
+| information_schema |
+| mysql              |
+| performance_schema |
+| sys                |
+| udacity            |
++--------------------+
+5 rows in set (0.004 sec)
+
+MySQL [(none)]> create database user_infor;
+Query OK, 1 row affected (0.012 sec)
+
+MySQL [(none)]> show databases;
++--------------------+
+| Database           |
++--------------------+
+| information_schema |
+| mysql              |
+| performance_schema |
+| sys                |
+| udacity            |
+| user_infor         |
++--------------------+
+6 rows in set (0.002 sec)
+
+MySQL [(none)]> use user_infor;
+Database changed
+MySQL [user_infor]> CREATE TABLE user_data (
+    ->   id INT AUTO_INCREMENT PRIMARY KEY,
+    ->   name VARCHAR(255) NOT NULL
+    -> );
+Query OK, 0 rows affected (0.061 sec)
+
+MySQL [user_infor]> insert into user_data (name) values ('hungnv219');
+Query OK, 1 row affected (0.010 sec)
+
+MySQL [user_infor]> select * from user_data;
++----+-----------+
+| id | name      |
++----+-----------+
+|  1 | hungnv219 |
++----+-----------+
+1 row in set (0.002 sec)
+
+MySQL [user_infor]> 
